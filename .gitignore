@@ -40,3 +40,12 @@ Thumbs.db
 .actrc*
 
 __pycache__/
+
+# Angular / Node #
+##################
+student-app/node_modules/
+student-app/dist/
+student-app/.angular/
+
+# Python flat-file storage (runtime data) #
+src/students.json

@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="header-row">
+    <h2>Student Records</h2>
+    <a routerLink="/students/new" class="btn btn-primary">+ Add Student</a>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="loading" class="loading">Loading students…</div>
+
+  <div *ngIf="!loading && students.length === 0 && !error" class="empty">
+    No students found. <a routerLink="/students/new">Add the first student.</a>
+  </div>
+
+  <table *ngIf="!loading && students.length > 0" class="student-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Grade</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.grade }}</td>
+        <td>{{ student.phone || '—' }}</td>
+        <td>{{ student.address || '—' }}</td>
+        <td class="actions">
+          <a [routerLink]="['/students/edit', student.id]" class="btn btn-sm btn-secondary">Edit</a>
+          <button (click)="deleteStudent(student.id, student.name)" class="btn btn-sm btn-danger">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
